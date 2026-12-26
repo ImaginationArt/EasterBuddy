@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasterBuddy – Web-Flasher</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg: #101518;
+      --card: #1a2126;
+      --border: #33424a;
+      --yellow: #ffd95e;
+      --cyan: #67e8f9;
+      --peach: #ff9aa6;
+      --green: #6ee7b7;
+      --text: #fbfcf8;
+      --muted: #b4c2c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #282417 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .langSwitch { display: inline-flex; gap: 6px; margin-bottom: 14px; }
+    .langSwitch button {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-weight: 600;
+    }
+    .langSwitch button.active { background: var(--yellow); color: #1c1606; border-color: var(--yellow); }
+    h1 { font-size: 2.35rem; margin: 6px 0; letter-spacing: -0.02em; }
+    h1 span { color: var(--yellow); }
+    .lead { color: var(--muted); font-size: 1.04rem; margin: 8px 0 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.34);
+    }
+    .flashBox { text-align: center; padding: 28px 20px; }
+    esp-web-install-button {
+      --esp-tools-button-color: #ffd95e;
+      --esp-tools-button-text-color: #1c1606;
+      --esp-tools-button-border-radius: 14px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(103,232,249,0.12); color: var(--cyan);
+      border: 1px solid rgba(103,232,249,0.35); font-size: 0.85rem; margin-bottom: 14px;
+    }
+    h2 { font-size: 1.2rem; margin: 0 0 12px; color: var(--yellow); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .feat {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 12px 14px;
+    }
+    .feat b { color: var(--cyan); display: block; margin-bottom: 4px; }
+    ol { margin: 0; padding-left: 20px; line-height: 1.65; color: var(--text); }
+    .hint { color: var(--muted); font-size: 0.92rem; margin-top: 12px; }
+    .mwLink {
+      display: inline-block; width: 100%; text-align: center; text-decoration: none;
+      background: rgba(255,217,94,0.12); color: var(--text);
+      border: 1px solid var(--yellow); border-radius: 12px;
+      padding: 13px 18px; font-weight: 700; font-size: 0.98rem;
+      margin-top: 12px;
+    }
+    .mwLink:hover { background: var(--yellow); color: #1c1606; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
+    footer a { color: var(--yellow); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="langSwitch">
+        <button id="btnDE" class="active" onclick="setLang('de')">DE</button>
+        <button id="btnEN" onclick="setLang('en')">EN</button>
+      </div>
+      <h1>Easter<span>Buddy</span> 🐣</h1>
+      <p class="lead" id="lead">Das niedliche Oster-Küken im Ei für dein rundes 1,75"-AMOLED-Board – mit Schnabel, Pastell-Bögen & Frühlings-Quests.</p>
+    </header>
+
+    <section class="card flashBox">
+      <div class="badge" id="hwBadge">Waveshare ESP32-S3-Touch-AMOLED-1.75 • Offline • Ohne Bluetooth</div>
+      <div style="margin: 14px 0;">
+        <esp-web-install-button manifest="./manifest.json">
+          <button slot="activate" style="background:#ffd95e;color:#1c1606;border:none;border-radius:14px;padding:15px 30px;font-size:1.1rem;font-weight:700;cursor:pointer;">
+            🐣 EasterBuddy installieren
+          </button>
+        </esp-web-install-button>
+      </div>
+      <p class="hint" id="browserHint">Bitte Google Chrome oder Microsoft Edge auf dem PC/Mac mit USB-C-Datenkabel verwenden.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="howTitle">So geht's</h2>
+      <ol id="howList">
+        <li>Board per USB-C-Datenkabel mit dem Computer verbinden.</li>
+        <li>Oben auf <b>„EasterBuddy installieren“</b> klicken und den Anschluss auswählen.</li>
+        <li>Nach dem Neustart auf dem Display <b>Deutsch</b> oder <b>English</b> wählen – fertig!</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2 id="featTitle">Highlights der Oster-Edition</h2>
+      <div class="grid" id="featGrid">
+        <div class="feat"><b>Küken-Gesicht & Schnabel</b>Offene Kulleraugen als Standard, dauerhafter zweifarbiger Schnabel & rosa Bäckchen.</div>
+        <div class="feat"><b>Pastell-Bögen & Piepen</b>Beim Streicheln oder Tippen erscheinen die fröhlichen Cyan→Gelb-Bögen + animiertes „Piep!“.</div>
+        <div class="feat"><b>Foto-Look umschaltbar</b>Im Menü (2/2) kannst du die Pastell-Bögen sogar als Dauer-Standard festlegen.</div>
+        <div class="feat"><b>Schüttel-Effekt</b>Kräftig schütteln → niedliche Kringel-Augen über den eingebauten IMU-Sensor.</div>
+        <div class="feat"><b>156 Frühlings-Quests</b>120 tägliche, 24 wöchentliche & 12 zeitlose Monats-Quests – ganz ohne Leistungsdruck.</div>
+        <div class="feat"><b>Oster-Extras & Erfolge</b>10 Level, 12 Erfolge, Eierschale, Hasenohren, Blumenkranz, Schmetterling & Krone.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="mwTitle">3D-Gehäuse auf MakerWorld</h2>
+      <p class="hint" id="mwDesc" style="margin-top:0">Das passende Küken-im-Ei-Gehäuse zum Ausdrucken findest du auf meinem MakerWorld-Profil.</p>
+      <!-- Sobald veroeffentlicht, hier direkten EasterBuddy-Modell-Link von MakerWorld eintragen -->
+      <a class="mwLink" id="mwBtn" href="https://makerworld.com/de/@imagination86" target="_blank" rel="noopener">3D-Modelle auf MakerWorld (@imagination86) ↗</a>
+    </section>
+
+    <footer id="foot">Läuft 100 % lokal auf dem ESP32-S3 • <a href="https://makerworld.com/de/@imagination86" target="_blank" rel="noopener">MakerWorld @imagination86</a></footer>
+  </div>
+
+  <script>
+    const TEXT = {
+      de: {
+        lead: 'Das niedliche Oster-Küken im Ei für dein rundes 1,75"-AMOLED-Board – mit Schnabel, Pastell-Bögen & Frühlings-Quests.',
+        hwBadge: 'Waveshare ESP32-S3-Touch-AMOLED-1.75 • Offline • Ohne Bluetooth',
+        btn: '🐣 EasterBuddy installieren',
+        browserHint: 'Bitte Google Chrome oder Microsoft Edge auf dem PC/Mac mit USB-C-Datenkabel verwenden.',
+        howTitle: "So geht's",
+        how: [
+          'Board per USB-C-Datenkabel mit dem Computer verbinden.',
+          'Oben auf <b>„EasterBuddy installieren“</b> klicken und den Anschluss auswählen.',
+          'Nach dem Neustart auf dem Display <b>Deutsch</b> oder <b>English</b> wählen – fertig!'
+        ],
+        featTitle: 'Highlights der Oster-Edition',
+        feats: [
+          ['Küken-Gesicht & Schnabel', 'Offene Kulleraugen als Standard, dauerhafter zweifarbiger Schnabel & rosa Bäckchen.'],
+          ['Pastell-Bögen & Piepen', 'Beim Streicheln oder Tippen erscheinen die fröhlichen Cyan→Gelb-Bögen + animiertes „Piep!“.'],
+          ['Foto-Look umschaltbar', 'Im Menü (2/2) kannst du die Pastell-Bögen sogar als Dauer-Standard festlegen.'],
+          ['Schüttel-Effekt', 'Kräftig schütteln → niedliche Kringel-Augen über den eingebauten IMU-Sensor.'],
+          ['156 Frühlings-Quests', '120 tägliche, 24 wöchentliche & 12 zeitlose Monats-Quests – ganz ohne Leistungsdruck.'],
+          ['Oster-Extras & Erfolge', '10 Level, 12 Erfolge, Eierschale, Hasenohren, Blumenkranz, Schmetterling & Krone.']
+        ],
+        mwTitle: '3D-Gehäuse auf MakerWorld',
+        mwDesc: 'Das passende Küken-im-Ei-Gehäuse zum Ausdrucken findest du auf meinem MakerWorld-Profil.',
+        mwBtn: '3D-Modelle auf MakerWorld (@imagination86) ↗',
+        mwUrl: 'https://makerworld.com/de/@imagination86',
+        foot: 'Läuft 100 % lokal auf dem ESP32-S3 • <a href="https://makerworld.com/de/@imagination86" target="_blank" rel="noopener">MakerWorld @imagination86</a>'
+      },
+      en: {
+        lead: 'The cute Easter chick in an egg for your round 1.75" AMOLED board – with beak, pastel arches & spring quests.',
+        hwBadge: 'Waveshare ESP32-S3-Touch-AMOLED-1.75 • Offline • No Bluetooth',
+        btn: '🐣 Install EasterBuddy',
+        browserHint: 'Use Google Chrome or Microsoft Edge on desktop with a USB-C data cable.',
+        howTitle: 'How to install',
+        how: [
+          'Connect the board to your computer using a USB-C data cable.',
+          'Click <b>"Install EasterBuddy"</b> above and select the serial port.',
+          'After reboot, pick <b>Deutsch</b> or <b>English</b> on the display – done!'
+        ],
+        featTitle: 'Easter Edition Highlights',
+        feats: [
+          ['Chick Face & Beak', 'Open glowing eyes by default, permanent two-tone beak & soft rosy peach cheeks.'],
+          ['Pastel Arches & Chirp', 'Pet or tap for cheerful cyan-to-yellow arches + animated "Cheep!" note.'],
+          ['Photo-Look Toggle', 'Lock the happy pastel arches as default anytime in Menu (2/2).'],
+          ['Shake Reaction', 'Give it a gentle shake for dizzy spiral eyes via the onboard IMU.'],
+          ['156 Spring Quests', '120 daily, 24 weekly & 12 timeless monthly quests – zero pressure.'],
+          ['Easter Extras & Badges', '10 levels, 12 achievements, Eggshell, Bunny Ears, Flowers, Butterfly & Crown.']
+        ],
+        mwTitle: '3D-Printable Case on MakerWorld',
+        mwDesc: 'Find the matching chick-in-egg 3D shell and files on my MakerWorld profile.',
+        mwBtn: '3D Models on MakerWorld (@imagination86) ↗',
+        mwUrl: 'https://makerworld.com/en/@imagination86',
+        foot: 'Runs 100% locally on ESP32-S3 • <a href="https://makerworld.com/en/@imagination86" target="_blank" rel="noopener">MakerWorld @imagination86</a>'
+      }
+    };
+    function setLang(l) {
+      const t = TEXT[l] || TEXT.de;
+      document.documentElement.lang = l;
+      document.getElementById('btnDE').classList.toggle('active', l === 'de');
+      document.getElementById('btnEN').classList.toggle('active', l === 'en');
+      document.getElementById('lead').textContent = t.lead;
+      document.getElementById('hwBadge').textContent = t.hwBadge;
+      const act = document.querySelector('esp-web-install-button button[slot="activate"]');
+      if (act) act.textContent = t.btn;
+      document.getElementById('browserHint').textContent = t.browserHint;
+      document.getElementById('howTitle').textContent = t.howTitle;
+      document.getElementById('howList').innerHTML = t.how.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('featTitle').textContent = t.featTitle;
+      document.getElementById('featGrid').innerHTML = t.feats.map(([h, p]) => `<div class="feat"><b>${h}</b>${p}</div>`).join('');
+      document.getElementById('mwTitle').textContent = t.mwTitle;
+      document.getElementById('mwDesc').textContent = t.mwDesc;
+      const mwBtn = document.getElementById('mwBtn');
+      if (mwBtn) { mwBtn.textContent = t.mwBtn; mwBtn.href = t.mwUrl; }
+      document.getElementById('foot').innerHTML = t.foot;
+    }
+  </script>
+</body>
+</html>
