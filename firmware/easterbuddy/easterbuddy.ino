@@ -32,6 +32,7 @@
 #define LCD_SDIO2 6
 #define LCD_SDIO3 7
 #define LCD_RST   39
+#define LCD_TE    13
 #define TP_INT    11
 #define TP_RST    40
 #define I2C_SDA   15
@@ -1803,6 +1804,22 @@ static void pollShakeImu(uint32_t now) {
 }
 
 // ---------------------------------------------------- Setup / Loop
+static uint8_t teFailStreak = 0;
+static void flushDisplay() {
+  if (teFailStreak < 5) {
+    uint32_t t0 = micros();
+    while (digitalRead(LCD_TE) == HIGH && (uint32_t)(micros() - t0) < 6000u) {}
+    t0 = micros();
+    bool gotEdge = false;
+    while ((uint32_t)(micros() - t0) < 22000u) {
+      if (digitalRead(LCD_TE) == HIGH) { gotEdge = true; break; }
+    }
+    if (gotEdge) teFailStreak = 0;
+    else teFailStreak++;
+  }
+  gfx->flush();
+}
+
 void setup() {
   Serial.begin(115200);
   randomSeed((uint32_t)micros() ^ (uint32_t)ESP.getEfuseMac());
@@ -1826,8 +1843,12 @@ void setup() {
   cur = nxt = fotoDefault ? E_HAPPY : E_NEUTRAL;
 
   gfx = new Arduino_Canvas(W, H, panel, 0, 0, rotK);
-  if (!gfx->begin()) Serial.println("Display-Init fehlgeschlagen");
+  if (!gfx->begin(80000000)) Serial.println("Display-Init fehlgeschlagen");
   panel->setBrightness(BRI_VALS[briLevel]);
+  pinMode(LCD_TE, INPUT_PULLDOWN);
+  bus->beginWrite();
+  bus->writeC8D8(0x35, 0x00);  // CO5300 TEON: V-Blank VSync auf GPIO 13 aktivieren
+  bus->endWrite();
   gfx->setTextWrap(false);
   gfx->fillScreen(COL_BLACK);
   gfx->flush();
@@ -1849,7 +1870,7 @@ void loop() {
 
   if (dayOverlayActive && (now - dayOverlayAt > 30000)) dayOverlayActive = false;
 
-  if (now - lastFrame < 20) return;
+  if (now - lastFrame < 14) return;
   lastFrame = now;
   updateFace(now);
   gfx->fillScreen(COL_BLACK);
@@ -1863,5 +1884,5 @@ void loop() {
   else if (page == P_ACHIEV) drawAchievPage();
   else if (page == P_SETTINGS) drawSettingsPage();
   else drawEyesPage(now);
-  gfx->flush();
+  flushDisplay();
 }
