@@ -159,7 +159,7 @@ static const AchDef ACH_DEFS_EN[12] = {
 Preferences prefs;
 static uint8_t lang = 0;
 static bool langSetupActive = false;
-static uint8_t rotK = 1;
+static uint8_t rotK = 0;
 static uint8_t colIdx = 0, eyeShape = 0, accIdx = 0;
 static uint8_t briLevel = 2;
 static uint8_t page = P_EYES, setPage = 0, prevMainPage = P_EYES;
@@ -1826,7 +1826,7 @@ void setup() {
   setenv("TZ", "CET-1CEST,M3.5.0,M10.5.0/3", 1); tzset();
   pinMode(BOOT_PIN, INPUT_PULLUP);
   prefs.begin("easterbuddy", false);
-  rotK = prefs.getUChar("rot", 1) & 3;
+  rotK = prefs.getUChar("rot", 0) & 3;
   uint8_t savedLang = prefs.getUChar("lang", 255);
   if (savedLang > 1) { lang = 0; langSetupActive = true; }
   else { lang = savedLang; langSetupActive = false; }
